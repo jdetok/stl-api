@@ -1,0 +1,25 @@
+{
+    "name": "stl-api",
+    "version": "1.0.0",
+    "description": "Playing with the Saint Louis City API to develop tooling for SLU's Office of Enrollment",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/jdetok/stl-api.git"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "bugs": {
+        "url": "https://github.com/jdetok/stl-api/issues"
+    },
+    "homepage": "https://github.com/jdetok/stl-api#readme",
+    "devDependencies": {
+        "@types/node": "^26.6.12",
+        "typescript": "^7.0.2"
+    }
+}
