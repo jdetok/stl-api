@@ -12,27 +12,32 @@ const { values } = parseArgs({
     }
 });
 
-export async function callStlApi(address: string) {
+async function callStlApi(address: string) {
     const res = await fetch(`${API_BASE}?${KEY_STR}&addressSearch=${address}`);
-    if (res.status === 200) {
-        const data = await res.json();
-        console.log(data);
-    } else {
-        console.log(res.status);
+    if (!res.ok) {
+        console.log(`Error occured: ${res.status}: ${res.statusText}`);
+        return;
+    } 
+    return await res.json();
+}
+
+async function gatherAddress(address: string | null) {
+    if (address) {
+        return address;
     }
+    const rl = readline.createInterface({ input, output });
+    return await rl.question('Please enter an address to search: ');
 }
 
 async function main() {
-    let address: string;
-
-    if (values.address) {
-        address = values.address;
-    } else {
-        const rl = readline.createInterface({ input, output });
-        address = await rl.question('Please enter an address to search: ');
+    const address = await gatherAddress(values.address);
+    const apiResult = await callStlApi(address);
+    
+    if (!apiResult) {
+        process.exit(1);
     }
 
-    await callStlApi(address);
+    console.log(apiResult);
     process.exit(0);
 }
 
